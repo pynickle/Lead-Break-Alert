@@ -16,13 +16,16 @@ public interface LeashableMixin {
     default void onLeashTooFarBehaviour(CallbackInfo ci) {
         Entity entity = (Entity) this;
         Leashable.LeashData leashData = ((Leashable) entity).getLeashData();
-        Entity leashHolder = leashData.leashHolder;
+        Entity leashHolder = null;
+        if (leashData != null) {
+            leashHolder = leashData.leashHolder;
+        }
         if (leashHolder instanceof Player) {
-            ((Player) leashHolder).displayClientMessage(
+            ((Player) leashHolder).sendOverlayMessage(
                     Component.translatable("message.lead_break_alert.broken_lead.message")
                             .append(Component.literal("(").withStyle(ChatFormatting.GOLD))
                             .append(entity.getName().copy().withStyle(ChatFormatting.GOLD))
-                            .append(Component.literal(")").withStyle(ChatFormatting.GOLD)), true
+                            .append(Component.literal(")").withStyle(ChatFormatting.GOLD))
             );
         }
     }
