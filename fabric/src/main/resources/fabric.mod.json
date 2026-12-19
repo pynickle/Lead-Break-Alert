@@ -8,28 +8,26 @@
     "ENC_Euphony"
   ],
   "contact": {
-    "homepage": ""
+    "homepage": "https://github.com/pynickle/Lead-Break-Alert",
+    "sources": "https://github.com/pynickle/Lead-Break-Alert",
+    "issues": "https://github.com/pynickle/Lead-Break-Alert/issues"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.euphony.lead_break_alert.fabric.Lead_break_alertFabric"
-    ],
-    "client": [
-      "com.euphony.lead_break_alert.fabric.client.Lead_break_alertFabricClient"
+      "com.euphony.lead_break_alert.fabric.LeadBreakAlertFabric"
     ]
   },
   "mixins": [
     "lead_break_alert.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.13",
-    "minecraft": "~26.1",
-    "java": ">=21",
-    "fabric-api": "*"
+    "fabricloader": ">=0.18",
+    "minecraft": "~26.2",
+    "java": ">=21"
   },
-  "suggests": {
-    "another-mod": "*"
+  "recommends": {
+    "fabric-api": "*"
   }
 }

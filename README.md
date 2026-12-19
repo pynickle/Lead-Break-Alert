@@ -4,6 +4,4 @@
 
 ## _Features_
 
-* **Display a message to you when your lead breaks.**
-
-### **Separated from mod [Enchanting Vanilla](https://www.curseforge.com/minecraft/mc-mods/enchanting-vanilla)**
+- **Display a message to you when your lead breaks.**

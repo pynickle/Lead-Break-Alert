@@ -2,6 +2,7 @@ package com.euphony.lead_break_alert.mixin;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.player.Player;
@@ -12,20 +13,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Leashable.class)
 public interface LeashableMixin {
-    @Inject(method = "leashTooFarBehaviour", at = @At("HEAD"))
-    default void onLeashTooFarBehaviour(CallbackInfo ci) {
-        Entity entity = (Entity) this;
-        Leashable.LeashData leashData = ((Leashable) entity).getLeashData();
-        Entity leashHolder = null;
-        if (leashData != null) {
-            leashHolder = leashData.leashHolder;
-        }
-        if (leashHolder instanceof Player) {
-            ((Player) leashHolder).sendOverlayMessage(
-                    Component.translatable("message.lead_break_alert.broken_lead.message")
-                            .append(Component.literal("(").withStyle(ChatFormatting.GOLD))
-                            .append(entity.getName().copy().withStyle(ChatFormatting.GOLD))
-                            .append(Component.literal(")").withStyle(ChatFormatting.GOLD))
+    @Inject(
+            method = "tickLeash",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/Leashable;leashTooFarBehaviour()V"
+            )
+    )
+    private static <E extends Entity & Leashable> void onLeashTooFar(ServerLevel level, E entity, CallbackInfo ci) {
+        Leashable.LeashData leashData = entity.getLeashData();
+        if (leashData != null && leashData.leashHolder instanceof Player player) {
+            player.sendOverlayMessage(
+                    Component.translatableWithFallback(
+                            "message.lead_break_alert.broken_lead.message",
+                            "Your lead broke! (%s)",
+                            entity.getName().copy().withStyle(ChatFormatting.GOLD)
+                    )
             );
         }
     }
