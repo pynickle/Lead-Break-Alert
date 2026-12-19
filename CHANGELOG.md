@@ -1,3 +1,13 @@
+## [4.0.0](https://github.com/pynickle/Lead-Break-Alert/compare/v3.0.0...v4.0.0) (2026-12-19)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.2
+
+### ✨ Features
+
+* port to 26.2 ([b6ed29a](https://github.com/pynickle/Lead-Break-Alert/commit/b6ed29a0e07591d264b450fc6397a0dad6725617))
+
 ## [3.0.0](https://github.com/pynickle/Lead-Break-Alert/compare/v2.0.0...v3.0.0) (2026-04-05)
 
 ### ⚠ BREAKING CHANGES
