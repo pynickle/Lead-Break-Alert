@@ -14,14 +14,14 @@ Alerts you when the lead breaks
 [[dependencies.lead_break_alert]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.lead_break_alert]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
